@@ -589,7 +589,7 @@
       "name": "mcp-server-development",
       "type": "skill",
       "topic": "building MCP servers",
-      "description": "For developers exposing APIs to agents: building MCP servers in TypeScript or Python, tool schema design, OAuth for remote servers, client integration and testing.",
+      "description": "For developers exposing APIs to agents: building MCP servers in TypeScript or Python, tool schema design, OAuth for remote servers, client integration, testing and publishing to the MCP Registry.",
       "items": [
         {
           "package": "mcp-tool-schema-design",
@@ -617,6 +617,10 @@
         },
         {
           "package": "mcp-client-integration",
+          "required": false
+        },
+        {
+          "package": "mcp-registry-publishing",
           "required": false
         }
       ]
