@@ -90,8 +90,8 @@ with `npx yarkr-cli add` or put it in an ark.
 2. Commit `server.json` (plus `config.env`) and push to the default branch. Each push that changes it publishes a new
    release.
 3. The repo must be connected in Yarkr (**the org's GitHub page → Connect**, by an org admin). If it isn't, tell the
-   user; you can't do this step for them.
-4. Confirm with `npx yarkr-cli info <org>/<SERVER>` once indexed.
+   user; you can't do this step for them. The `yarkr-repo-publishing` skill covers connecting a repo and publishing its other assets.
+4. Confirm with `npx yarkr-cli info mcp:<org>/<repo>/<SERVER>` once indexed.
 
 Rules for what Yarkr packages from `server.json`:
 

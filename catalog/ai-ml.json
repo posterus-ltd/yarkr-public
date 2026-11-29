@@ -332,6 +332,11 @@
       "purpose": "List a hosted MCP server in the official MCP Registry with DNS auth and index its server.json on Yarkr, using bundled step scripts."
     },
     {
+      "name": "yarkr-repo-publishing",
+      "kind": "skill",
+      "purpose": "Publish a GitHub repo's skills, agents and MCP configs to Yarkr: detectable layouts or yarkr.index.yaml, secret-free MCP configs, yarkr lint in CI, connecting the repo, tags and yanks."
+    },
+    {
       "name": "mcp-server-testing",
       "kind": "skill",
       "purpose": "Test MCP servers with MCP Inspector, scripted client sessions and contract tests for tool schemas and error results."
