@@ -2672,6 +2672,11 @@
       "name": "spa-pwa-install",
       "kind": "skill",
       "purpose": "Make a Vite SPA an installable PWA (manifest, icons, prompt-to-update service worker) and show mobile browser users platform-specific install steps."
+    },
+    {
+      "name": "cinematic-webgl-deck",
+      "kind": "skill",
+      "purpose": "Build a talk as one offline HTML file of three.js scenes revealed beat by beat, with shader transitions, presenter tools and headless screenshot checks of every beat."
     }
   ]
 }
