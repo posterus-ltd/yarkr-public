@@ -7,9 +7,9 @@ One HTML file, WebGL2, three.js (inlined). Everything below is what scenes and `
 Use this when asking an agent (or yourself) to build the engine:
 
 > Build a single-file WebGL2 presentation engine with three.js. Scenes are objects with `id`, `title`, `enterWith`,
-> `hud`, `beats[{dur, delay, hold, page}]`, `notes[]` and `create(ctx)`. Include beat-based advance and back,
+> `hud`, `beats[{dur, delay, hold, page}]`, `notes[]`, optional `href` and `create(ctx)`. Include beat-based advance and back,
 > auto-play, transition shaders, warm-all preloading with a progress bar, adaptive resolution, and `#scene-beat` deep
-> links. Keys: F, A, M, N, P (notes popup), O (thumbnail grid), `.` (black). Put fonts and images inline as base64.
+> links. Keys: F, A, M, N, P (notes popup), O (thumbnail grid), `.` (black), Enter (open the scene's `href`). Put fonts and images inline as base64.
 > Show a fallback message when WebGL2 is missing. Expose `window.deck` as specified.
 
 ## Scene object
@@ -22,6 +22,7 @@ Use this when asking an agent (or yourself) to build the engine:
 | `hud` | `{ color, font }` for the overlay (page number, recurring device) drawn on the canvas |
 | `beats[]` | `{ dur, delay, hold, page }` seconds: wait `delay`, animate over `dur`, auto-play then waits `hold`; `page` is the HUD label |
 | `notes[]` | one string per beat; stage directions in (parentheses) |
+| `href` | optional URL; Enter opens it in a new tab (`window.open(href, "_blank", "noopener")`) while this scene is current. Used by the closing `credits` scene |
 | `create(ctx)` | called once at preload; returns the scene instance |
 
 Scene instance:
@@ -73,6 +74,7 @@ one fragment shader with the uniforms above; duration default 1.2 s, overridable
 | Notes in a second window (current + next note, timer) | P |
 | Overview grid (click to jump) | O |
 | Black screen | . |
+| Open the current scene's `href` (no-op without one) | Enter |
 
 URL: `#<id>-<beat>` (beat is 0-based) opens there; the hash updates as you move. `?quick` skips preload.
 
