@@ -1,6 +1,6 @@
 ---
 name: cinematic-gamified-deck
-description: Turn a talk into a playable three.js quest - every slide waits at a station on a road, a hero walks, jumps and fires, beasts guard the key slides, M lifts the camera to the whole map, and the world lights up as the talk goes on. Keyboard, mouse and touch. Built as presentation-as-code: the words in one JSON file per section (translatable), the staging in declarative scene files, a generic engine, and one offline HTML file at the end. Use when asked for an interactive, explorable or game-like presentation, a talk as a game or quest, a 3D deck the audience can walk through, or a new kind of presentation that is both cinematic and interactive.
+description: Turn a talk into a playable three.js quest - slides wait at stations on a road, a hero walks, jumps and fires, beasts guard the key slides, M lifts the camera to the whole map. Keyboard, mouse and touch. Presentation-as-code - words in one JSON file per section, staging in declarative scene files, a generic engine, one offline HTML file. Use when asked for an interactive, explorable or game-like presentation, a talk as a game or quest, or a 3D deck the audience can walk through.
 ---
 
 # Quest presentation
