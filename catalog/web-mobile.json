@@ -2677,6 +2677,11 @@
       "name": "cinematic-webgl-deck",
       "kind": "skill",
       "purpose": "Build a talk as one offline HTML file of three.js scenes revealed beat by beat, with shader transitions, presenter tools and headless screenshot checks of every beat."
+    },
+    {
+      "name": "cinematic-gamified-deck",
+      "kind": "skill",
+      "purpose": "Turn a talk into a playable three.js quest: slides behind stations on a road, a hero that walks, jumps and fires, beasts guarding the key slides, a map view from above, touch support and a headless playthrough of every station. Content is one translatable JSON file per section, staging is declarative scene files, and it ships as one offline HTML file."
     }
   ]
 }
