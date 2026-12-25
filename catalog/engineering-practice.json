@@ -2251,6 +2251,11 @@
         "ai-generated-code-review",
         "agentic-verification-loop"
       ]
+    },
+    {
+      "name": "software-factory",
+      "kind": "skill",
+      "purpose": "Build a software factory: a TypeScript monorepo where an issue goes in and a verified release comes out, with a module kernel and generators, Gherkin specs, deterministic gates, a reviewed seed codebase, agent loops on GitHub Actions, root-cause-only repair, production feedback, a 42% context budget and per-task model routing."
     }
   ]
 }

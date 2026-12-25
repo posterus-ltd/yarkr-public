@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "models": {
+    "coding": {
+      "modelId": "example/code",
+      "windowTokens": 1000000,
+      "targetExclusivePercent": 42,
+      "maxParallel": 8
+    },
+    "reasoning": {
+      "modelId": "example/reason",
+      "windowTokens": 256000,
+      "targetExclusivePercent": 42,
+      "maxParallel": 3
+    },
+    "fast": {
+      "modelId": "example/fast",
+      "windowTokens": 128000,
+      "targetExclusivePercent": 42,
+      "maxParallel": 16
+    }
+  },
+  "routes": {
+    "implement": ["coding", "reasoning"],
+    "architecture": ["reasoning", "coding"],
+    "specify": ["coding", "reasoning"],
+    "review": ["reasoning", "coding"],
+    "verify": ["fast", "coding"],
+    "repair": ["reasoning", "coding"],
+    "security": ["reasoning"],
+    "dependencies": ["coding", "reasoning"],
+    "fullSuite": ["coding", "reasoning"],
+    "refactor": ["coding", "reasoning"],
+    "observe": ["fast", "reasoning"],
+    "learn": ["fast", "coding"],
+    "improve": ["reasoning", "coding"]
+  }
+}
