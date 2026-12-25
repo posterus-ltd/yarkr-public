@@ -2682,6 +2682,11 @@
       "name": "cinematic-gamified-deck",
       "kind": "skill",
       "purpose": "Turn a talk into a playable three.js quest: slides behind stations on a road, a hero that walks, jumps and fires, beasts guarding the key slides, a map view from above, touch support and a headless playthrough of every station. Content is one translatable JSON file per section, staging is declarative scene files, and it ships as one offline HTML file."
+    },
+    {
+      "name": "blender-ai-3d",
+      "kind": "skill",
+      "purpose": "Drive Blender from any AI agent (live over MCP or headless Python) to build props, characters and photoreal Cycles scenes: a rules file, measurable references, parts lists before geometry, numeric render checks and a fresh-eyes critic, plus recipes for procedural sand and rock, volumetric lighting, cloth, mocap with IK and a smoothed cinematic camera."
     }
   ]
 }
