@@ -1,0 +1,10 @@
+[
+  { "name": "paper-ink", "bg": "#F6F2EA", "surface": "#FFFDF8", "ink": "#1C1A17", "muted": "#6B655C", "line": "#DDD5C7", "accent": "#B4411F", "onAccent": "#FFFDF8" },
+  { "name": "gallery", "bg": "#F4F5F3", "surface": "#FFFFFF", "ink": "#15181A", "muted": "#5E666B", "line": "#D9DDDA", "accent": "#1F4FD8", "onAccent": "#FFFFFF" },
+  { "name": "swiss-signal", "bg": "#FAFAF8", "surface": "#FFFFFF", "ink": "#111111", "muted": "#666666", "line": "#DEDEDA", "accent": "#E4002B", "onAccent": "#FFFFFF" },
+  { "name": "forest-bone", "bg": "#F1EEE4", "surface": "#FBF9F2", "ink": "#1B2A22", "muted": "#5C675F", "line": "#D6D2C2", "accent": "#1F6B4A", "onAccent": "#FBF9F2" },
+  { "name": "oxblood", "bg": "#F7F1EE", "surface": "#FFFBF9", "ink": "#23161A", "muted": "#6F5E62", "line": "#E2D5D1", "accent": "#7A1F2B", "onAccent": "#FFFBF9" },
+  { "name": "aegean", "bg": "#EEF3F4", "surface": "#FAFCFC", "ink": "#0F2530", "muted": "#51666F", "line": "#CFDCDF", "accent": "#0B6E7C", "onAccent": "#FAFCFC" },
+  { "name": "midnight", "bg": "#0E1116", "surface": "#171B22", "ink": "#ECEEF1", "muted": "#9AA3AF", "line": "#2A303A", "accent": "#E8B34B", "onAccent": "#14110A" },
+  { "name": "graphite", "bg": "#141312", "surface": "#1E1C1A", "ink": "#EFEBE4", "muted": "#A39C91", "line": "#312E2A", "accent": "#D9623B", "onAccent": "#160C07" }
+]
