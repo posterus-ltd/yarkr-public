@@ -58,3 +58,9 @@ Or connect your agent over MCP:
 https://api.yarkr.com/functions/v1/api/mcp/public
 ```
 <!-- yarkr:install:end -->
+
+## License
+
+[Apache License 2.0](LICENSE). You can use, modify and share everything here, with no warranty and no liability. If you
+redistribute it, changed or not, include the license and the [`NOTICE`](NOTICE) file, which links back to
+[this repo](https://github.com/posterus-ltd/yarkr-public) and [Yarkr](https://yarkr.com), and mark the files you changed.
