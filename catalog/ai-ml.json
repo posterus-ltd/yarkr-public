@@ -307,6 +307,11 @@
       "purpose": "Write agent skills (SKILL.md) and subagent definitions: trigger-focused descriptions, concise steps, references and evals."
     },
     {
+      "name": "skill-compiler",
+      "kind": "skill",
+      "purpose": "Compile any knowledge source into the smallest skill that works: known concepts become probed pointers (name, abbreviation or label), anything a program can decide becomes a tool or script, and only the remaining delta is written as prose; ships a deterministic checker for token cost, ambiguous abbreviations, filler and broken links."
+    },
+    {
       "name": "mcp-server-typescript",
       "kind": "skill",
       "purpose": "Build MCP servers in TypeScript with the official SDK: tools, resources, prompts, stdio and Streamable HTTP transports."
