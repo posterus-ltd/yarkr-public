@@ -1892,6 +1892,11 @@
       ]
     },
     {
+      "name": "aaa-game-slice",
+      "kind": "skill",
+      "purpose": "Take a game from playable prototype to polished vertical slice in any engine: a brief, six ordered passes with exit checks, symptom-to-technique tables for graphics, feel, AI, audio and performance, a repair loop and a playtest checklist."
+    },
+    {
       "name": "game-design-document",
       "kind": "skill",
       "purpose": "Write game design documents and one-pagers: pillars, core loop, mechanics, progression and scope."
