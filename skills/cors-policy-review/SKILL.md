@@ -84,8 +84,8 @@ Run these against your own environments only.
 - CORS does not stop CSRF: a cross-site form POST is sent regardless; the browser only hides the response. Keep
   SameSite cookies and CSRF tokens.
 - Do not use CORS as authorization. Every endpoint still checks the caller.
-- Private Network Access (browser checks for public sites calling private IPs) affects internal APIs; handle its
-  preflights explicitly rather than allowing everything.
+- Chrome's Local Network Access (formerly Private Network Access) puts public sites calling private or local IPs
+  behind a user permission prompt; CORS headers don't grant that access, so don't rely on them for it.
 
 ## Review output
 

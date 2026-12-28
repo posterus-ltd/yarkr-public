@@ -13,10 +13,10 @@ description: Speed up GitHub Actions with actions/cache and the built-in caches 
 
 | Ecosystem | Built-in option |
 | --- | --- |
-| Node | `actions/setup-node@v4` with `cache: npm \| yarn \| pnpm` (+ `cache-dependency-path` for monorepos) |
-| Python | `actions/setup-python@v5` with `cache: pip \| pipenv \| poetry`; `astral-sh/setup-uv` with `enable-cache: true` |
-| Go | `actions/setup-go@v5` caches modules and build cache by default (`cache: false` to disable) |
-| Java | `actions/setup-java@v4` with `cache: maven \| gradle \| sbt`; or `gradle/actions/setup-gradle` |
+| Node | `actions/setup-node@v7` with `cache: npm \| yarn \| pnpm` (+ `cache-dependency-path` for monorepos) |
+| Python | `actions/setup-python@v7` with `cache: pip \| pipenv \| poetry`; `astral-sh/setup-uv` with `enable-cache: true` |
+| Go | `actions/setup-go@v7` caches modules and build cache by default (`cache: false` to disable) |
+| Java | `actions/setup-java@v6` with `cache: maven \| gradle \| sbt`; or `gradle/actions/setup-gradle` |
 | Ruby | `ruby/setup-ruby` with `bundler-cache: true` |
 | Rust | `Swatinem/rust-cache@v2` |
 
@@ -26,7 +26,7 @@ description: Speed up GitHub Actions with actions/cache and the built-in caches 
 ## actions/cache key design
 
 ```yaml
-- uses: actions/cache@v4
+- uses: actions/cache@v6
   with:
     path: |
       ~/.cache/pip
@@ -48,16 +48,16 @@ description: Speed up GitHub Actions with actions/cache and the built-in caches 
 
 ## Split restore and save
 
-Use `actions/cache/restore@v4` and `actions/cache/save@v4` when you want to:
+Use `actions/cache/restore@v6` and `actions/cache/save@v6` when you want to:
 - save even if tests fail (`if: always()` on the save step), or
 - save only on the default branch so PRs don't churn the cache:
 
 ```yaml
-- uses: actions/cache/restore@v4
+- uses: actions/cache/restore@v6
   id: restore
   with: { path: ~/.cache/bazel, key: bazel-${{ runner.os }}-${{ github.sha }}, restore-keys: bazel-${{ runner.os }}- }
 - run: bazel test //...
-- uses: actions/cache/save@v4
+- uses: actions/cache/save@v6
   if: github.ref == 'refs/heads/main'
   with: { path: ~/.cache/bazel, key: bazel-${{ runner.os }}-${{ github.sha }} }
 ```
@@ -78,8 +78,8 @@ Use `actions/cache/restore@v4` and `actions/cache/save@v4` when you want to:
 Use BuildKit's GitHub Actions cache backend:
 
 ```yaml
-- uses: docker/setup-buildx-action@v3
-- uses: docker/build-push-action@v6
+- uses: docker/setup-buildx-action@v4
+- uses: docker/build-push-action@v7
   with:
     context: .
     push: false

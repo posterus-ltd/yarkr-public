@@ -66,7 +66,7 @@ Set-Cookie: __Host-session=<id>; Path=/; Secure; HttpOnly; SameSite=Lax
 - Do not hard-bind sessions to IP (mobile users roam); do record IP/user agent per session and show active sessions
   to the user.
 - Alert or step-up auth on impossible travel or sudden device change for high-value accounts.
-- Device-bound session credentials (DBSC) and token binding are emerging; consider them where supported, not as the
+- Device Bound Session Credentials (DBSC) are emerging; consider them where supported, not as the
   only control.
 
 ## 8. CSRF

@@ -55,14 +55,14 @@ Three levels per category (Not met / Partly met / Met) keep reviewers consistent
 
 ```markdown
 **Ticket:** #48213 | **Agent:** Tom | **Reviewer:** <name> | **Date:** 2026-10-16 | **Sample:** random
-**Score:** 82/100 | **Auto-fail:** none
+**Score:** 80/100 | **Auto-fail:** none
 
 | Category | Score | Evidence |
 |---|---|---|
 | Accuracy | 30/30 | Correct CSV workaround for multi-currency accounts |
 | Resolution | 12/25 | Didn't answer the second question about re-running failed syncs |
 | Process | 15/15 | Escalated with full repro and linked bug |
-| Communication | 10/15 | Steps in a paragraph; hard to follow |
+| Communication | 8/15 | Steps in a paragraph; hard to follow |
 | Empathy | 15/15 | Acknowledged month-end impact specifically |
 
 **Strength:** The escalation note had reproduction steps and request IDs; engineering confirmed within an hour.

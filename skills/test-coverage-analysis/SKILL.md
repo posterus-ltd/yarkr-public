@@ -72,5 +72,6 @@ go tool cover -html=cover.out
 - Merging coverage from unit and e2e runs without knowing which suite covers what; keep them separable.
 - Exclusion comments sprinkled to hit a number; review every new exclusion.
 - Coverage tools miss code run in subprocesses, workers or other runtimes unless configured (e.g. coverage.py
-  `parallel`/`concurrency` settings).
+  `parallel`/`concurrency` settings plus subprocess measurement: `COVERAGE_PROCESS_START`, or
+  `[run] patch = subprocess` in coverage 7.10+).
 - Low coverage on a file that is actually dead: delete it rather than test it.

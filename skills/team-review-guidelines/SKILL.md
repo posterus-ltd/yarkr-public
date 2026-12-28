@@ -13,8 +13,9 @@ actually read), specific (numbers, not "promptly"), and enforced by tooling wher
 Ask or measure what is actually wrong. Useful data:
 
 ```bash
-# median time from PR open to first review and to merge, last 90 days (GitHub)
+# export the last 200 merged PRs, then compute the median hours from open to merge
 gh pr list --state merged --limit 200 --json createdAt,mergedAt,reviews,additions,deletions > prs.json
+jq '[.[] | ((.mergedAt|fromdate) - (.createdAt|fromdate)) / 3600] | sort | .[length/2|floor]' prs.json
 ```
 
 Look at: time to first review, number of review rounds, PR size distribution, who reviews (is it always the same

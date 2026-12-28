@@ -103,8 +103,8 @@ Enable `@typescript-eslint/no-explicit-any`, `no-non-null-assertion`, `no-unsafe
 - `||` for defaults turns `0`, `""` and `false` into the default; use `??`.
 - `Object.keys(obj)` returns `string[]`, not `(keyof T)[]` (objects may have extra keys). Iterate a typed key list or
   use `Object.entries` with validation.
-- `array.filter(Boolean)` narrows only on TS 5.5+ inferred predicates for simple cases; use
-  `.filter((x): x is T => x != null)` for clarity.
+- `array.filter(Boolean)` never narrows (`Boolean` isn't a type predicate); use `.filter((x) => x != null)` (an
+  inferred predicate on TS 5.5+) or `.filter((x): x is T => x != null)`.
 - Non-null `!` after `find`/`get` turns a compile error into a runtime crash at an unknown later point.
 - Type assertions on API responses are lies the compiler believes; validate at the boundary.
 

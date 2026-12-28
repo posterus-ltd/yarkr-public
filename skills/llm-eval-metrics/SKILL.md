@@ -55,7 +55,7 @@ def bootstrap_ci(scores, n_boot=10_000, seed=0):
     return s.mean(), np.percentile(means, [2.5, 97.5])
 ```
 
-- For a pass rate p on n cases, the 95% half-width is about `1.96 * sqrt(p(1-p)/n)`: ±7 points at n=200, p=0.7.
+- For a pass rate p on n cases, the 95% half-width is about `1.96 * sqrt(p(1-p)/n)`: about ±6.4 points at n=200, p=0.7.
   Use this to size eval sets before running them.
 - Comparing two systems on the same cases: use a **paired** test. Bootstrap the per-case difference, or McNemar's test on
   binary outcomes (count of A-pass/B-fail vs A-fail/B-pass). Paired tests are far more sensitive than comparing CIs.

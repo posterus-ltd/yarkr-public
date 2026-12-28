@@ -66,7 +66,7 @@ claims such as `job_workflow_ref` or `repository_id`. Change trust policies in l
 3. Workflow:
 
 ```yaml
-- uses: aws-actions/configure-aws-credentials@v4
+- uses: aws-actions/configure-aws-credentials@v6
   with:
     role-to-assume: arn:aws:iam::123456789012:role/gha-api-prod
     aws-region: eu-west-1
@@ -85,11 +85,11 @@ claims such as `job_workflow_ref` or `repository_id`. Change trust policies in l
 3. Workflow:
 
 ```yaml
-- uses: google-github-actions/auth@v2
+- uses: google-github-actions/auth@v3
   with:
     workload_identity_provider: projects/123456/locations/global/workloadIdentityPools/github/providers/github
     service_account: deployer@my-proj.iam.gserviceaccount.com   # omit for direct federation
-- uses: google-github-actions/setup-gcloud@v2
+- uses: google-github-actions/setup-gcloud@v3
 ```
 
 ## Azure (Entra ID federated credentials)
@@ -102,7 +102,7 @@ claims such as `job_workflow_ref` or `repository_id`. Change trust policies in l
 3. Workflow:
 
 ```yaml
-- uses: azure/login@v2
+- uses: azure/login@v3
   with:
     client-id: ${{ vars.AZURE_CLIENT_ID }}
     tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -127,7 +127,7 @@ Client, tenant and subscription IDs aren't secrets; store them as `vars`.
 1. Print the claims (safe: the token is short-lived, but still don't log the raw token):
 
 ```yaml
-- uses: actions/github-script@v7
+- uses: actions/github-script@v9
   with:
     script: |
       const t = await core.getIDToken('sts.amazonaws.com');

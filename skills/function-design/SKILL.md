@@ -49,7 +49,7 @@ def process(order, notify=True):
         total = 0
         for i in order.items:
             total += i.price * i.qty
-        if datetime.now().weekday() == 5:
+        if datetime.now().weekday() >= 5:
             total *= 0.9
         db.save(order, total)
         if notify:
@@ -61,7 +61,7 @@ def order_total(items: list[Item], discount: Decimal) -> Decimal:
     return subtotal * (1 - discount)
 
 def weekend_discount(today: date) -> Decimal:
-    return Decimal("0.10") if today.weekday() == 5 else Decimal(0)
+    return Decimal("0.10") if today.weekday() >= 5 else Decimal(0)
 
 def place_order(order: Order, today: date, repo: OrderRepo) -> Decimal:
     if not order.items:

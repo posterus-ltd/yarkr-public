@@ -103,7 +103,7 @@ Every test that uses `backend` runs once per param. Use `request.node`, `request
 - No mutable objects at module or session scope that tests modify. If a session fixture returns a dict/list, return a
   copy from a function-scoped wrapper or make it immutable (tuple, `MappingProxyType`, frozen dataclass).
 - Tests must not depend on order. If test B passes only after test A, a fixture is leaking; find it with
-  `pytest -p randomly` (pytest-randomly) or by running B alone.
+  installing pytest-randomly (it shuffles automatically; `-p no:randomly` turns it off) or by running B alone.
 - `@pytest.mark.usefixtures("x")` is for side-effect-only fixtures; if the test uses the value, request it as an argument.
 - Don't return "god objects" (a `context` holding app, db, user, client). Separate fixtures compose better and show
   what each test really needs.

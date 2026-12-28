@@ -1001,7 +1001,7 @@
       "name": "meeting-productivity",
       "type": "skill",
       "topic": "meeting productivity",
-      "description": "For anyone running meetings: skills to build outcome-driven agendas, turn notes into actions, send recaps and keep a decision log.",
+      "description": "For anyone running meetings: skills to build outcome-driven agendas, turn notes into decisions and actions, and keep a decision log.",
       "items": [
         {
           "package": "meeting-agenda-builder",
@@ -1009,10 +1009,6 @@
         },
         {
           "package": "meeting-notes-to-actions",
-          "required": true
-        },
-        {
-          "package": "meeting-recap-email",
           "required": true
         },
         {

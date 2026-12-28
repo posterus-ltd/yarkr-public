@@ -48,8 +48,8 @@ jobs:
     outputs:
       artifact: ${{ steps.meta.outputs.name }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "${{ inputs.node-version }}", cache: npm }
       - run: npm ci && npm run build
         env:
@@ -105,7 +105,7 @@ description: Install toolchain and restore caches
 inputs:
   go-version:
     description: Go version
-    default: "1.23"
+    default: "1.25"
 outputs:
   cache-hit:
     description: Whether the module cache was restored
@@ -114,7 +114,7 @@ runs:
   using: composite
   steps:
     - id: go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: ${{ inputs.go-version }}
     - shell: bash                      # required on every run step in a composite

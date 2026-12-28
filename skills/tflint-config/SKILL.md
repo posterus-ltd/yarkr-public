@@ -94,7 +94,7 @@ Prefer fixing over ignoring. Review every `tflint-ignore` in PRs.
 GitHub Actions:
 
 ```yaml
-- uses: terraform-linters/setup-tflint@v4
+- uses: terraform-linters/setup-tflint@v6
   with:
     tflint_version: vX.Y.Z      # pin a tested TFLint release
 - run: tflint --init

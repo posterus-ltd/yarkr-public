@@ -97,11 +97,11 @@ Leaked tasks and unawaited coroutines are the main source of async flakiness: th
    as the test):
 
 ```python
-@pytest.fixture(autouse=True)
+@pytest_asyncio.fixture(autouse=True)
 async def no_leaked_tasks():
     before = asyncio.all_tasks()
     yield
-    leaked = [t for t in asyncio.all_tasks() - before if not t.done()]
+    leaked = [t for t in asyncio.all_tasks() - before if t is not asyncio.current_task() and not t.done()]
     for t in leaked:
         t.cancel()
     assert not leaked, f"leaked tasks: {leaked}"

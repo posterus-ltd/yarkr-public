@@ -66,7 +66,8 @@ pytest --cov --cov-report=term-missing --cov-report=xml -n auto
 
 ## 3. Combining across jobs (matrix)
 
-Each matrix job uploads its `.coverage.*` files as an artifact; a final job combines:
+Each matrix job uploads its `.coverage.*` files as an artifact (they are dotfiles: set `include-hidden-files: true`
+on `actions/upload-artifact`, which skips hidden files by default); a final job combines:
 
 ```bash
 coverage combine artifacts/          # needs relative_files = true

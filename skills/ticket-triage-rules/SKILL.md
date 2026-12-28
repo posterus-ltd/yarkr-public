@@ -92,5 +92,5 @@ missing_info: [salesforce org id]
 - Using customer anger or plan size to set severity. Severity is impact; plan affects priority.
 - Routing by guessed root cause ("probably the API") instead of symptom area.
 - Tagging security reports into normal queues where details get pasted into public replies.
-- Letting `other` become the largest category; review it weekly and add rules.
+- Letting a catch-all (`feedback`, untagged) become the largest category; review it weekly and add rules.
 - Ignoring language: route non-default-language tickets to a queue that can answer them, or flag translation.

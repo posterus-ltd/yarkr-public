@@ -120,7 +120,8 @@ Signs: plans take minutes, unrelated teams block each other, blast radius too bi
 ## Recovery
 
 - Corrupted/bad state: restore a previous object version from the bucket, or `terraform state push backup.tfstate`
-  (bumping serial is refused if lineage differs; `-force` exists but only use after verifying the backup is correct).
+  (refused if the lineage differs or the remote serial is higher than the pushed one; `-force` overrides both, so
+  only use it after verifying the backup is correct).
 - Lost state entirely: re-import everything with `import` blocks; plan until clean.
 - "Resource already exists" on apply: object exists outside state, import it rather than deleting.
 

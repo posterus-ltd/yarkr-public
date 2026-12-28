@@ -24,7 +24,7 @@ jobs:
     environment: production
     runs-on: ubuntu-latest
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@<full-commit-sha> # v6
         with:
           role-to-assume: arn:aws:iam::123456789012:role/gha-deploy-prod
           aws-region: eu-west-1

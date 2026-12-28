@@ -64,7 +64,8 @@ SELECT * FROM pgstatindex('orders_pkey');          -- B-tree: avg_leaf_density, 
 ## 4. Tune autovacuum per table
 
 Defaults trigger at 50 rows + 20% of the table (`autovacuum_vacuum_scale_factor = 0.2`): far too late for large
-tables. Tune the hot tables, not the whole cluster first.
+tables. Postgres 18 caps this with `autovacuum_vacuum_max_threshold` (default 100M dead tuples); per-table tuning
+still helps below that. Tune the hot tables, not the whole cluster first.
 
 ```sql
 ALTER TABLE events SET (
@@ -81,7 +82,7 @@ Cluster-level, for a busy server:
 | --- | --- |
 | `autovacuum_vacuum_cost_limit` | raise from the default (200 via `vacuum_cost_limit`) to 1000-2000 on SSD; it is shared across workers |
 | `autovacuum_vacuum_cost_delay` | 2ms is the default since Postgres 12; 0 for a dedicated maintenance window |
-| `autovacuum_max_workers` | 5-10 for many tables; more workers split the same cost limit |
+| `autovacuum_max_workers` | 5-10 for many tables; more workers split the same cost limit (PG18: changeable without restart up to `autovacuum_worker_slots`) |
 | `autovacuum_naptime` | default 1min is fine; lower only with very many databases |
 | `maintenance_work_mem` / `autovacuum_work_mem` | 1GB+ on large servers |
 | `log_autovacuum_min_duration` | `10s` to see what autovacuum is doing |

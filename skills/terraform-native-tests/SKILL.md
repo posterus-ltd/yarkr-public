@@ -40,7 +40,7 @@ run "encryption_on_by_default" {
   command = plan
 
   assert {
-    condition     = aws_s3_bucket_server_side_encryption_configuration.this.rule[0].apply_server_side_encryption_by_default[0].sse_algorithm == "aws:kms"
+    condition     = one(aws_s3_bucket_server_side_encryption_configuration.this.rule).apply_server_side_encryption_by_default[0].sse_algorithm == "aws:kms"
     error_message = "Bucket must default to KMS encryption."
   }
 }

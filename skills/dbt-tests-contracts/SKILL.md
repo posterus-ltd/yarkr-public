@@ -139,6 +139,7 @@ models:
 - Constraint enforcement depends on the warehouse: `not_null` is enforced on most; `primary_key`, `unique`,
   `foreign_key` are often metadata only (Snowflake, BigQuery, Databricks). Keep `unique` tests anyway.
 - Contracts are supported on `table`, `incremental` and `view` (no constraints on views); not on ephemeral.
+- Incremental models with an enforced contract need `on_schema_change: append_new_columns` or `fail`.
 - Breaking a contract on a versioned public model: add a new `version` instead of changing it in place.
 
 ## 6. What to test where

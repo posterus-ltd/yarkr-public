@@ -117,4 +117,5 @@ export function Comments({ comments }: { comments: Promise<Comment[]> }) {
 - [ ] No functions or class instances cross the boundary except Server Actions.
 - [ ] Data modules import `server-only`; no secret env var is referenced in client code.
 - [ ] Independent fetches run in parallel; slow sections are behind `<Suspense>`.
-- [ ] Client bundle for the touched routes didn't grow unexpectedly (check with `@next/bundle-analyzer`).
+- [ ] Client bundle for the touched routes didn't grow unexpectedly (check with `@next/bundle-analyzer` on webpack
+  builds, or `next experimental-analyze` on Turbopack, the Next 16 default).

@@ -55,7 +55,7 @@ GitLab differences: sections (`[Backend]`), optional sections (`^[Docs]`), and a
 
 - Configure team review assignment (GitHub team settings: round robin or load balance, N reviewers) so a team
   request becomes one or two individuals, not the whole team.
-- Check load: count review requests per person over a month. If one person is on more than about a third of PRs,
+- Check load: count reviews submitted per person over a month (a proxy for load). If one person is on more than about a third of PRs,
   split their paths or add owners.
   ```bash
   gh pr list --state merged --limit 300 --json reviews \

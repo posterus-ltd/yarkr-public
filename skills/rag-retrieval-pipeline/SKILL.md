@@ -30,7 +30,9 @@ problems are retrieval problems; check retrieval before touching the generation 
 | Prototype / < 100k chunks | Exact (flat) search in memory is fine and removes ANN recall loss from the picture |
 
 Always apply tenant/ACL filters **inside** the vector query (pre-filter), never by dropping results afterwards, or users
-get empty answers and you risk leaking data.
+get empty answers and you risk leaking data. With pgvector HNSW a `WHERE` filter runs after the index scan, so
+filtered queries return too few rows: on pgvector 0.8+ `SET hnsw.iterative_scan = relaxed_order`, or use a partial
+index per tenant.
 
 ## 3. Retrieve
 

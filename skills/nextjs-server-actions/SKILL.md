@@ -26,7 +26,7 @@ import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/auth';
 import { db } from '@/lib/db';
 
-const Schema = z.object({ title: z.string().trim().min(1).max(200), projectId: z.string().uuid() });
+const Schema = z.object({ title: z.string().trim().min(1).max(200), projectId: z.uuid() });
 
 export type State = { ok: boolean; errors?: Record<string, string[]>; message?: string };
 
@@ -35,7 +35,7 @@ export async function createTask(prev: State, formData: FormData): Promise<State
   if (!session) return { ok: false, message: 'Sign in again.' };
 
   const parsed = Schema.safeParse(Object.fromEntries(formData)); // 2. validate
-  if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
+  if (!parsed.success) return { ok: false, errors: z.flattenError(parsed.error).fieldErrors };
 
   const project = await db.project.findUnique({ where: { id: parsed.data.projectId } });
   if (!project || project.ownerId !== session.userId)        // 3. authorise the specific resource
@@ -88,7 +88,7 @@ export function TaskForm({ projectId }: { projectId: string }) {
 
 - `<form action={serverAction}>` submits without JavaScript when rendered from a Server Component, and from a client
   component with `useActionState` once hydrated.
-- `useActionState` is from `react` (the old `useFormState` from `react-dom` is gone).
+- `useActionState` is from `react` (it replaces the deprecated `useFormState` from `react-dom`).
 - Pass extra arguments with `action.bind(null, id)` instead of hidden inputs when the value must not be editable in the
   DOM (it is still client-supplied, so still authorise it).
 - Use `useOptimistic` for instant UI on likes/toggles; the real state arrives with the revalidated render.

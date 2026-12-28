@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm test
@@ -81,7 +81,7 @@ jobs:
 - `::set-output` and `::save-state` are deprecated; use `$GITHUB_OUTPUT`, `$GITHUB_STATE`, `$GITHUB_ENV`, `$GITHUB_PATH`
   and `$GITHUB_STEP_SUMMARY`.
 - Multiline outputs need a heredoc delimiter: `{ echo "body<<EOF"; cat file; echo "EOF"; } >> "$GITHUB_OUTPUT"`.
-- Files don't survive between jobs; use `actions/upload-artifact@v4` / `download-artifact@v4` (v4 artifacts are
+- Files don't survive between jobs; use `actions/upload-artifact@v7` / `download-artifact@v8` (since v4, artifacts are
   immutable per name: use unique names per matrix leg, then `pattern:` + `merge-multiple: true` to download).
 
 ## Expressions and contexts

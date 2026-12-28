@@ -22,7 +22,7 @@ with events as (
     select * from {{ ref('stg_app__events') }}
     {% if is_incremental() %}
     -- lookback window to catch late-arriving rows
-    where loaded_at > (select dateadd('hour', -3, max(loaded_at)) from {{ this }})
+    where loaded_at > (select {{ dbt.dateadd('hour', -3, 'max(loaded_at)') }} from {{ this }})
     {% endif %}
 )
 
@@ -62,7 +62,7 @@ Decision rules:
 {{ config(
     incremental_strategy='merge',
     unique_key='event_id',
-    incremental_predicates=["DBT_INTERNAL_DEST.occurred_at > dateadd('day', -7, current_date)"]
+    incremental_predicates=["DBT_INTERNAL_DEST.occurred_at > dateadd('day', -7, current_date)"]  -- Snowflake syntax
 ) }}
 ```
 

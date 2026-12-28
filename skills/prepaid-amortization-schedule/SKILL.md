@@ -31,8 +31,8 @@ ask the budget owner and record their answer as the source.
 
 ## Amortisation methods
 
-- **Straight-line by month** (default for most): monthly = total ÷ number of months. Starting mid-month, either
-  take a full first month (if policy allows a half-month or full-month convention) or pro-rate by days.
+- **Straight-line by month** (default for most): monthly = total ÷ number of months. Starting mid-month, apply the
+  policy convention: full first month, half-month, or pro-rate by days.
 - **Daily pro-rata** (more precise, required by some policies): expense for month = total × days of service in the
   month ÷ total service days.
 - **Usage-based** (prepaid credits, e.g. cloud commit drawdown): expense = credits consumed this month; true up if

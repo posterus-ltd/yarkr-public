@@ -14,8 +14,8 @@ real responses, and roll out the risky ones (HSTS preload, CSP) gradually.
 Strict-Transport-Security: max-age=63072000; includeSubDomains
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
-Content-Security-Policy: frame-ancestors 'self'; ...      (see content-security-policy)
-X-Frame-Options: SAMEORIGIN                                 (legacy fallback for frame-ancestors)
+Content-Security-Policy: frame-ancestors 'none'; ...      (see content-security-policy; 'self' only if the app frames itself)
+X-Frame-Options: DENY                                       (legacy fallback for frame-ancestors)
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Resource-Policy: same-origin
@@ -51,12 +51,12 @@ add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" alway
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-add_header Content-Security-Policy "frame-ancestors 'self'" always;
+add_header Content-Security-Policy "frame-ancestors 'none'" always;
 server_tokens off;
 ```
 
 Express: `helmet()` sets sensible defaults; configure CSP and HSTS explicitly. Next.js: `headers()` in
-`next.config.js` or middleware. Django: `SecurityMiddleware` with `SECURE_HSTS_SECONDS`,
+`next.config.js` or `proxy.ts` (`middleware.ts` before v16). Django: `SecurityMiddleware` with `SECURE_HSTS_SECONDS`,
 `SECURE_CONTENT_TYPE_NOSNIFF`, `SECURE_REFERRER_POLICY`, `SECURE_CROSS_ORIGIN_OPENER_POLICY`, `X_FRAME_OPTIONS`.
 Spring Security: `http.headers(...)`. Rails: `config.action_dispatch.default_headers` and `force_ssl`. CDNs
 (CloudFront response headers policies, Cloudflare Transform Rules, Fastly VCL) work well for static sites.

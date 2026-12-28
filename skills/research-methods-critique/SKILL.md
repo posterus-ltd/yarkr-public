@@ -15,8 +15,8 @@ constructive (each problem gets a remedy or a sensitivity analysis).
   causal language needs a design that supports causal inference.
 - What is the primary outcome/estimand? Was it pre-registered (trial registry, OSF, PROSPERO)? Compare the
   registration to the paper for outcome switching.
-- Which reporting guideline applies: CONSORT (RCTs), STROBE (observational), PRISMA (systematic reviews), STARD
-  (diagnostic accuracy), TRIPOD+AI (prediction models), COREQ / SRQR (qualitative), SPIRIT (trial protocols). Use it
+- Which reporting guideline applies: CONSORT 2025 (RCTs), STROBE (observational), PRISMA (systematic reviews), STARD
+  (diagnostic accuracy), TRIPOD+AI (prediction models), COREQ / SRQR (qualitative), SPIRIT 2025 (trial protocols). Use it
   as a completeness check.
 
 ## 2. Appraise by domain

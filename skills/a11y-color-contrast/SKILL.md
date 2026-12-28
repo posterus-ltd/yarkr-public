@@ -78,7 +78,7 @@ Colour can't be the **only** way to convey information:
 ```css
 @media (forced-colors: active) {
   .btn { border: 1px solid ButtonText; }          /* backgrounds are overridden; borders keep shape */
-  .icon { forced-color-adjust: auto; }
+  .brand-logo { forced-color-adjust: none; }      /* only for graphics that must keep their own colours */
 }
 ```
 - Don't convey state with `background-color` alone; forced-colors mode removes it.

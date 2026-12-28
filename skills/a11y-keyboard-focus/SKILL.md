@@ -16,8 +16,8 @@ Unplug the mouse mentally. From the address bar:
    tabs, menus.
 4. `Esc` closes dialogs, popovers, menus and returns focus to the trigger.
 5. Nothing traps focus except an open modal (2.1.2).
-6. Focus never lands on hidden or off-screen content, and is never hidden behind a sticky header/footer or cookie
-   banner (2.4.11 Focus Not Obscured, new in 2.2).
+6. Focus never lands on hidden or off-screen content, and is never entirely hidden behind a sticky header/footer or
+   cookie banner (2.4.11 Focus Not Obscured (Minimum), AA, new in 2.2; fully unobscured is 2.4.12, AAA).
 
 On macOS enable "Keyboard navigation" in System Settings > Keyboard and, in Safari, "Press Tab to highlight each item".
 

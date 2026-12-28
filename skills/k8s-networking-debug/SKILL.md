@@ -76,7 +76,7 @@ iptables-save | grep <cluster-ip>      # iptables mode
 ipvsadm -Ln | grep -A3 <cluster-ip>    # ipvs mode
 ```
 
-With Cilium kube-proxy replacement, use `cilium service list` and `cilium-dbg monitor --type drop` from the Cilium
+With Cilium kube-proxy replacement, use `cilium-dbg service list` and `cilium-dbg monitor --type drop` from the Cilium
 agent pod instead. Note: ClusterIPs don't answer ping; test with TCP.
 
 ## Hop 5: NetworkPolicy

@@ -11,7 +11,7 @@ and fix by switching to a high-level, misuse-resistant API rather than patching 
 ## 1. Find the call sites
 
 ```bash
-rg -n -i -e 'AES|DES|RC4|Blowfish|Cipher\.getInstance|createCipheriv|crypto/cipher|Crypto\.Cipher|EVP_' \
+rg -n -i -e 'AES|\bDES\b|\b3DES\b|DESede|RC4|Blowfish|Cipher\.getInstance|createCipheriv|crypto/cipher|Crypto\.Cipher|EVP_' \
          -e 'md5|sha1|SHA-1|MessageDigest|hashlib\.' \
          -e 'Math\.random|random\.random|rand\(|math/rand|java\.util\.Random|mt_rand' \
          -e 'verify\s*=\s*False|InsecureSkipVerify|rejectUnauthorized\s*:\s*false|CERT_NONE|check_hostname\s*=\s*False|TrustAllCerts|ALLOW_ALL_HOSTNAME' \
@@ -25,7 +25,7 @@ rg -n -i -e 'AES|DES|RC4|Blowfish|Cipher\.getInstance|createCipheriv|crypto/ciph
 | --- | --- | --- |
 | ECB mode (`AES/ECB`, `MODE_ECB`, Java `Cipher.getInstance("AES")` which defaults to ECB) | leaks plaintext patterns | AES-GCM or ChaCha20-Poly1305 |
 | CBC/CTR without a MAC | malleable, padding oracles | AEAD (GCM, ChaCha20-Poly1305) |
-| Static, zero or derived-from-key IV/nonce | nonce reuse breaks GCM/CTR entirely | random 96-bit nonce per message via CSPRNG, stored with ciphertext; or use XChaCha20 / a library that manages nonces |
+| Static, zero or derived-from-key IV/nonce | nonce reuse breaks GCM/CTR entirely | random 96-bit nonce per message via CSPRNG, stored with ciphertext, rotating the key well before 2^32 messages; or use AES-GCM-SIV / XChaCha20 / a library that manages nonces |
 | DES, 3DES, RC4, Blowfish | weak or deprecated | AES-256-GCM |
 | Key as a hard-coded string or derived with a plain hash of a password | guessable key | key from KMS/secrets manager; password-based keys via Argon2id/scrypt/PBKDF2 with salt |
 | Hand-rolled constructions (XOR "encryption", custom MAC = hash(key+msg)) | broken | libsodium / Tink / `cryptography` Fernet or AESGCM; HMAC |

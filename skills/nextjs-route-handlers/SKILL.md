@@ -35,7 +35,7 @@ export async function PATCH(request: NextRequest, ctx: { params: Promise<{ id: s
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'invalid json' }, { status: 400 }); }
   const parsed = Patch.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
+  if (!parsed.success) return NextResponse.json({ error: z.flattenError(parsed.error) }, { status: 422 });
 
   const project = await updateProjectIfOwner(id, session.userId, parsed.data);
   if (!project) return NextResponse.json({ error: 'not found' }, { status: 404 });
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
 
 - Read the body once, as text, before parsing; `request.json()` loses the exact bytes the signature covers.
 - Make processing idempotent (providers retry), and respond within the provider's timeout.
-- Exclude webhook paths from middleware auth redirects.
+- Exclude webhook paths from middleware (`proxy.ts` in Next 16) auth redirects.
 - Revalidate caches (`revalidateTag`) here after CMS/content webhooks.
 
 ## 5. Streaming
@@ -115,7 +115,7 @@ export async function GET() {
 - Parsing the webhook body as JSON before verifying the signature.
 - Assuming `GET` is cached (Next 14 behaviour) or assuming it's dynamic when `force-static` is set.
 - Long synchronous work in a webhook, causing provider timeouts and duplicate deliveries.
-- Missing auth on handlers because middleware "covers /api" while the matcher excludes `/api`.
+- Missing auth on handlers because middleware (`proxy.ts`) "covers /api" while the matcher excludes `/api`.
 
 ## Checklist
 

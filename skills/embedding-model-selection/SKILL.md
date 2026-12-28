@@ -49,11 +49,11 @@ exact (flat) cosine search so ANN settings do not confound results, then compute
 
 ```python
 import numpy as np
-def evaluate(q_vecs, d_vecs, relevant, k=10):
+def recall_at_k(q_vecs, d_vecs, relevant, k=10):  # relevant[i] = set of relevant doc indices for query i
     q = q_vecs / np.linalg.norm(q_vecs, axis=1, keepdims=True)
     d = d_vecs / np.linalg.norm(d_vecs, axis=1, keepdims=True)
     top = np.argsort(-q @ d.T, axis=1)[:, :k]
-    return np.mean([len(set(t) & relevant[i]) > 0 for i, t in enumerate(top)])
+    return np.mean([len(set(t) & relevant[i]) / len(relevant[i]) for i, t in enumerate(top)])
 ```
 
 Also run **hybrid (BM25 + dense)** for the top two candidates; hybrid often closes the gap between models and changes

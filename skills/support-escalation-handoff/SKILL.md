@@ -1,6 +1,6 @@
 ---
 name: support-escalation-handoff
-description: "Escalate a support ticket to engineering, tier 2, account management or another team with a complete handoff: summary, impact, reproduction steps, evidence, what was tried and the exact ask. Use when a ticket can't be solved at the current tier, when writing an escalation note or internal Jira/Linear issue from a ticket, or when deciding whether to escalate."
+description: "Escalate a support ticket to engineering, tier 2, account management or another team with a complete handoff: summary, impact, reproduction steps, evidence, what was tried and the exact ask. Use when a ticket can't be solved at the current tier, when writing an escalation note, or when deciding whether to escalate. For a full bug report from tickets use ticket-to-bug-report."
 ---
 
 # Support escalation handoff

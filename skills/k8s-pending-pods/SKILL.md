@@ -22,7 +22,8 @@ Typical message:
 5 node(s) didn't match Pod's node affinity/selector. preemption: 0/12 nodes are available: ...
 ```
 
-Each node is rejected for its first failing reason; the counts add up to the node total. Work through the biggest
+Counts usually add up to the node total, but one node can show several resource reasons (`Insufficient cpu` and
+`Insufficient memory`). Work through the biggest
 bucket that could plausibly host the pod.
 
 No `FailedScheduling` event at all? Then the scheduler hasn't seen it: check `spec.schedulerName` (a custom scheduler
@@ -61,7 +62,7 @@ kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
 
 ```bash
 kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.nodeSelector}{"\n"}{.spec.affinity}'
-kubectl get nodes --show-labels | tr ',' '\n' | grep <key>
+kubectl get nodes -L <key>
 ```
 
 Typos in labels, zone labels (`topology.kubernetes.io/zone`) pointing at a zone with no nodes, and

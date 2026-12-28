@@ -12,7 +12,7 @@ that invalidates the rest (for example, the change solves the wrong problem).
 ## 0. Set up
 
 1. Get the full diff against the merge base, not the tip of main:
-   `git diff $(git merge-base origin/main HEAD)...HEAD` or `gh pr diff <n>`.
+   `git diff origin/main...HEAD` (three dots diffs from the merge base) or `gh pr diff <n>`.
 2. Read the PR description, linked issue and commit messages. Write down, in one sentence, what the change is
    supposed to do. If you can't, that is your first finding.
 3. List the touched files and sort them: core logic first, then interfaces/schemas/migrations, then tests, then
@@ -104,5 +104,5 @@ anything you did not review (generated files, areas outside your expertise).
 - Reviewing only the green lines: bugs often live in unchanged code the diff now calls differently.
 - Trusting the description instead of the code.
 - Bikeshedding style while a migration silently drops a column.
-- Re-reviewing from scratch after each push: review the incremental diff (`gh pr diff` against the last reviewed
-  commit, or the "changes since last review" view), then re-check anything it touches.
+- Re-reviewing from scratch after each push: review the incremental diff (`git diff <last-reviewed-sha>..HEAD`, or
+  GitHub's "changes since your last review" view), then re-check anything it touches.

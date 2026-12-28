@@ -96,7 +96,7 @@ If you can't switch to `<dialog>`:
 
 ## 5. Test
 
-- Keyboard: open with Enter/Space, Tab cycles only inside, Shift+Tab wraps, `Esc` closes, focus returns.
+- Keyboard: open with Enter/Space, Tab/Shift+Tab never reach page content behind the dialog (moving into browser UI is fine), `Esc` closes, focus returns.
 - Screen reader: announces "dialog", its name, and (if set) description; virtual cursor can't read the page behind.
 - Zoom 400% / small viewport: content scrolls inside the dialog and buttons stay reachable.
 - axe: `aria-dialog-name`, `aria-hidden-focus`.

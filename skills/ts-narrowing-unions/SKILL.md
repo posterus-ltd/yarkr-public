@@ -107,10 +107,11 @@ Use for expected failures (validation, parsing); keep exceptions for bugs and tr
 
 ## Pitfalls
 
-- Destructuring the tag before checking (`const { status } = r; if (status === ...)`) narrowed only in newer TS
-  versions and only for `const` destructuring; checking `r.status` directly always works.
-- Narrowing is lost across callbacks and after `await` for mutable `let` variables and object properties. Copy to a
-  `const` first.
+- Destructuring the tag before checking (`const { status } = r; if (status === ...)`) narrows only on TS 4.6+
+  and only for `const` destructuring; checking `r.status` directly always works.
+- Narrowing doesn't carry into callbacks for reassigned `let` variables or object properties (TS 5.4+ keeps it in
+  closures created after the last assignment); copy to a `const` first. TS does not invalidate narrowing after
+  `await` or function calls, so mutations made there go unnoticed.
 - `string` tags (non-literal) silently disable narrowing; check API types coming from JSON/codegen.
 - Optional tag (`kind?: "a"`) breaks exhaustiveness. Make it required.
 - `default:` branches that return a fallback instead of `assertNever` defeat the exhaustiveness check.

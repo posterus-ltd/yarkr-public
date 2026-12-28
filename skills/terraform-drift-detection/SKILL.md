@@ -56,11 +56,13 @@ on:
   schedule: [{ cron: "0 5 * * 1-5" }]
 jobs:
   drift:
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: read }   # OIDC to a read-only cloud role (see gha-oidc-cloud-auth)
     strategy:
       matrix: { dir: [network, data, services] }
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
       - run: terraform init -input=false
         working-directory: ${{ matrix.dir }}
       - id: plan

@@ -109,5 +109,6 @@ Verdict: SAFE TO APPLY | APPLY WITH CONDITIONS | DO NOT APPLY
   three replaced databases rather than three intended deletions. Always list replacements explicitly.
 - Trusting a plan that was generated against a different workspace, var file, or provider version than apply will use.
 - Approving huge plans by skimming. If you can't review it, ask for it to be split.
-- Ignoring the "changes outside of Terraform" block: applying will revert those changes.
+- Ignoring the "changes outside of Terraform" block: applying reverts any of those changes that
+  conflict with the code; check whether each one also shows up as a planned update.
 - Assuming `~` is harmless: some in-place updates reboot instances or briefly drop connections.

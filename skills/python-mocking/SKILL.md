@@ -18,7 +18,7 @@ A test that mocks the code under test's own helpers tests the mock.
 | HTTP via `requests` / `httpx` | `responses` / `respx` (or a fake transport), not patching `requests.get` |
 | Time | `time-machine` or `freezegun`, or inject a clock |
 | Randomness | inject a `random.Random(seed)` |
-| Async collaborator | `AsyncMock` (auto-used by `patch` for `async def` targets when autospecced) |
+| Async collaborator | `AsyncMock` (`patch` picks it automatically for `async def` targets) |
 
 Prefer fakes and dependency injection when you own the code: pass the client/clock/repo in, and the test passes a fake.
 Patching is for code you can't easily restructure.

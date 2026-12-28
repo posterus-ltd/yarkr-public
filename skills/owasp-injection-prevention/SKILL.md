@@ -45,7 +45,8 @@ direction = "DESC" if request.args.get("dir") == "desc" else "ASC"
 - MongoDB operator injection: a JSON body `{"password": {"$ne": null}}` turns equality into a predicate. Validate
   types (`typeof x === "string"`), use schema validation (zod/joi/pydantic), or `mongo-sanitize`/`sanitizeFilter`
   (Mongoose `sanitizeFilter: true`).
-- Never pass user input to `$where`, `$function`, `mapReduce` or `$expr` with JavaScript.
+- Never pass user input to `$where`, `$function`, `$accumulator` or `mapReduce` (they run JavaScript); validate
+  types before building `$expr` or aggregation stages from it.
 
 ## 3. OS commands
 

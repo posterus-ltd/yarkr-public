@@ -63,7 +63,9 @@ const locales = ['en', 'de'];
 const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
 if (!hasLocale) {
   const locale = pickLocale(request.headers.get('accept-language'), locales) ?? 'en';
-  return NextResponse.redirect(new URL(`/${locale}${pathname}`, request.url));
+  const url = request.nextUrl.clone(); // keeps the query string
+  url.pathname = `/${locale}${pathname}`;
+  return NextResponse.redirect(url);
 }
 ```
 Use a negotiation library (`@formatjs/intl-localematcher` + `negotiator`) rather than parsing the header by hand.

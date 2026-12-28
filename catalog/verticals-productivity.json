@@ -999,11 +999,6 @@
       "purpose": "Turn meeting notes or transcripts into decisions, action items with owners/dates, and open questions."
     },
     {
-      "name": "meeting-recap-email",
-      "kind": "skill",
-      "purpose": "Write short post-meeting recap emails with decisions, actions and next meeting."
-    },
-    {
       "name": "meeting-decision-log",
       "kind": "skill",
       "purpose": "Keep a running decision log: decision, context, alternatives, owner, date, revisit trigger."
@@ -1094,7 +1089,6 @@
       "purpose": "Turns a meeting transcript into notes, a decision log entry, action items and a recap email draft.",
       "skills": [
         "meeting-notes-to-actions",
-        "meeting-recap-email",
         "meeting-decision-log"
       ]
     },

@@ -30,9 +30,13 @@ Examples:
 ```bash
 # AWS access key: deactivate, then delete after replacement
 aws iam update-access-key --user-name ci-deployer --access-key-id AKIA...WXYZ --status Inactive
+# STS session credentials already issued with the key stay valid until they expire: attach an explicit deny with an
+# aws:TokenIssueTime condition (or the AWSCompromisedKeyQuarantine managed policy) to the user or role
 # GitHub PAT / app key: revoke in settings; org admins can review and revoke fine-grained PATs
 # Postgres user
 psql -c "ALTER ROLE app_user WITH PASSWORD NULL NOLOGIN;"
+# NOLOGIN doesn't end existing sessions
+psql -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename = 'app_user';"
 ```
 
 Some providers auto-revoke on detection via secret scanning partner programs; confirm the actual key state anyway.
@@ -47,7 +51,7 @@ Check logs from the leak time (earliest exposure) to revocation:
 | GCP / Azure | Cloud Audit Logs by principal; Azure sign-in and activity logs |
 | GitHub tokens | org audit log, `git` access events, new deploy keys, workflow changes |
 | SaaS API keys | provider's API request log / "last used" field |
-| DB credentials | DB connection logs, `pg_stat_activity` history in logs, source IPs |
+| DB credentials | DB connection logs (`log_connections`), source IPs (`pg_stat_activity` only shows current sessions) |
 | Signing keys | tokens issued/verified with that `kid` from unexpected sources |
 
 Look for persistence created by an intruder: new users, keys, roles, OAuth apps, webhooks, CI secrets, deploy keys.

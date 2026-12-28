@@ -44,7 +44,7 @@ settings = Settings()          # raises if missing; SecretStr hides value in rep
 ```ts
 // Node: validate env at boot
 import { z } from "zod";
-const Env = z.object({ DATABASE_URL: z.string().url(), STRIPE_KEY: z.string().min(20) });
+const Env = z.object({ DATABASE_URL: z.url(), STRIPE_KEY: z.string().min(20) });
 export const env = Env.parse(process.env);
 ```
 

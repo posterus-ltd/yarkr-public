@@ -37,7 +37,7 @@ Your workspace stays active until {{period_end_date}}; after that, data is kept 
 2. **Naming convention:** `[Category] Outcome - condition`. Agents search by name; make it predictable.
 3. **Placeholders for anything variable:** helpdesk variables for known fields; bracketed, uppercase `[PERSONALISE: ...]`
    markers for things the agent must write. Configure a send check or QA rule that flags `[PERSONALISE` left in.
-4. **Lead with the answer**, then steps, then next step. Same structure as any good reply (see support-tone-empathy).
+4. **Lead with the answer**, then steps, then next step. Same structure as any good reply (see `support-tone-empathy`).
 5. **Facts must be sourced:** link the help article or policy page rather than restating long policy; restate only the
    1-2 facts the customer needs.
 6. **Steps as numbered lists** with exact UI labels in bold or quotes, matching the current product UI.

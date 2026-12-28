@@ -11,8 +11,8 @@ description: Set Secure, HttpOnly, SameSite, Domain, Path and the __Host-/__Secu
 | --- | --- |
 | Session / auth (same-site app) | `__Host-` name, `Secure; HttpOnly; SameSite=Lax; Path=/`, no `Domain` |
 | High-value admin session | as above with `SameSite=Strict` |
-| CSRF token (double-submit) | `__Host-` name, `Secure; SameSite=Strict; Path=/`; not HttpOnly only if JS must read it |
-| Refresh token | `__Host-` or `__Secure-`, `Secure; HttpOnly; SameSite=Strict`, narrow `Path` (e.g. `/auth/refresh`) |
+| CSRF token (double-submit) | `__Host-` name, `Secure; SameSite=Strict; Path=/`; not HttpOnly (JS reads it to echo in a header) |
+| Refresh token | `__Secure-` name, `Secure; HttpOnly; SameSite=Strict; Path=/auth/refresh` (`__Host-` requires `Path=/`, so it can't take a narrow path) |
 | Cross-site embed / third-party context | `Secure; SameSite=None` (+ `Partitioned` if it only needs per-top-site state) |
 | Preferences, non-sensitive | `Secure; SameSite=Lax`; can be readable by JS |
 
@@ -24,8 +24,8 @@ Set-Cookie: __Host-sid=8f3c...; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=
 
 ## 2. Attribute rules
 
-- **Secure:** always, on every environment that uses HTTPS (local dev on `localhost` is treated as secure by modern
-  browsers).
+- **Secure:** always, on every environment that uses HTTPS (Chromium and Firefox treat `http://localhost` as
+  secure; Safari may drop such cookies, so use HTTPS locally if you test there).
 - **HttpOnly:** on anything that authenticates. JS should never need the session token.
 - **SameSite:**
   - `Lax` (browser default when unset in Chromium-based browsers, but set it explicitly): sent on top-level GET

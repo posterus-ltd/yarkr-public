@@ -73,7 +73,8 @@ variable "environment" {
 - Required inputs: no default. Optional: a safe default (secure by default, e.g. encryption on, public access off).
 - `nullable = false` when null must not be passed through.
 - `sensitive = true` for secrets; never give secrets defaults.
-- Validation can reference other variables (1.9+); use it for cross-field rules instead of failing deep in a resource.
+- Validation can reference other variables (1.9+); use it for cross-field rules instead of failing deep in a resource;
+  raise `required_version` to `>= 1.9` if you do.
 - Use `precondition` / `postcondition` in `lifecycle` blocks to check assumptions about data sources and results.
 
 ## Outputs

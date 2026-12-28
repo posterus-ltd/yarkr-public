@@ -5,7 +5,7 @@ description: Document dbt models, columns and sources, write doc blocks, define 
 
 # dbt docs, sources and exposures
 
-Documentation lives in YAML next to the models and is rendered by `dbt docs generate` (or dbt Explorer). It is
+Documentation lives in YAML next to the models and is rendered by `dbt docs generate` (or dbt Catalog, formerly Explorer). It is
 only useful if it is accurate and maintained in the same PR as the SQL.
 
 ## 1. What a model description must say
@@ -132,7 +132,7 @@ dbt docs serve --port 8080 # local only
 ```
 
 `docs generate` queries the warehouse for column types; run it against production for a published site.
-Host the static `target/` files (index.html, manifest.json, catalog.json) behind auth, or use dbt Explorer.
+Host the static `target/` files (index.html, manifest.json, catalog.json) behind auth, or use dbt Catalog (formerly Explorer).
 
 ## Pitfalls
 

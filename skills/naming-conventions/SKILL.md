@@ -15,7 +15,7 @@ at every call site. Judge a name at the **call site**, not the definition.
 | Boolean | predicate: `is/has/can/should` + adjective/noun | `isExpired`, `hasAccess` | `flag`, `status`, `check` |
 | Function with side effect | imperative verb + object | `sendInvoice`, `deleteUser` | `invoice`, `userHandler` |
 | Pure query | noun or `get/compute/find` | `totalPrice`, `findActiveUsers` | `doPrice`, `process` |
-| Collection | plural noun | `orders`, `userIdsByEmail` | `orderList2`, `data` |
+| Collection | plural noun | `orders`, `activeUserIds` | `orderList2`, `data` |
 | Map/dict | `valueByKey` | `priceBySku` | `skuMap`, `lookup` |
 | Type/class | singular noun from the domain | `Invoice`, `RetryPolicy` | `InvoiceManager`, `Helper`, `Utils` |
 | Constant | the meaning, not the value | `MAX_UPLOAD_BYTES` | `TEN_MB`, `NUMBER_5` |

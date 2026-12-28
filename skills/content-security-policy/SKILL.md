@@ -36,7 +36,8 @@ Content-Security-Policy:
 
 Never reuse a nonce across responses or cache an HTML page containing a nonce for multiple users.
 
-Framework support: Next.js (nonce via middleware, read in layout), Django (`django-csp` with nonce), Rails
+Framework support: Next.js (generate the nonce in `proxy.ts` (`middleware.ts` before v16),
+set the header, read it via `headers()` in the root layout; nonce pages must render dynamically), Django (`django-csp` with nonce), Rails
 (`content_security_policy_nonce_generator`), Express (`helmet` CSP + per-request nonce in `res.locals`), Spring
 Security CSP header writer plus a nonce filter.
 

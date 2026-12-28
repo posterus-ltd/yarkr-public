@@ -88,17 +88,20 @@ Column order in models: keys and ids, then strings, numerics, booleans, dates/ti
 Install (pin versions in requirements):
 
 ```bash
-pip install sqlfluff sqlfluff-templater-dbt   # templater only needed for dbt projects
+pip install sqlfluff sqlfluff-templater-dbt dbt-<adapter>   # templater + dbt only needed for dbt projects
 ```
 
 `.sqlfluff` at the repo root:
 
 ```ini
 [sqlfluff]
-dialect = snowflake            ; bigquery, postgres, redshift, databricks, duckdb, ...
-templater = dbt                ; jinja for non-dbt Jinja SQL, raw for plain SQL
+# dialect: bigquery, postgres, redshift, databricks, duckdb, ...
+dialect = snowflake
+# templater: jinja for non-dbt Jinja SQL, raw for plain SQL
+templater = dbt
 max_line_length = 100
-exclude_rules = ST06           ; example: drop rules the team doesn't want, with a reason in the PR
+# example: drop rules the team doesn't want, with a reason in the PR
+exclude_rules = ST06
 
 [sqlfluff:templater:dbt]
 project_dir = ./

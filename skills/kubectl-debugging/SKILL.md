@@ -82,7 +82,7 @@ Prefer `kubectl debug` over `exec` when the image is distroless or the container
 ```bash
 kubectl exec -it <pod> -n <ns> -c <container> -- sh
 
-# Ephemeral container sharing the target's process namespace (needs shell-less image support)
+# Ephemeral container sharing the target's process namespace (the runtime must support process-namespace targeting; the debug image needs a shell)
 kubectl debug -it <pod> -n <ns> --image=busybox:1.36 --target=<container>
 
 # Copy of the pod with a different command so it stays up (for crashing containers)

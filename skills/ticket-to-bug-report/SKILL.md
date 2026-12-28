@@ -28,7 +28,7 @@ strip the narrative, keep the facts, make it reproducible, and quantify who is a
 
 ```markdown
 Title: [Area] <Action> <fails/produces wrong result> when <condition>
-e.g. [Xero sync] Syncing EUR invoices fails with SF-403 when multi-currency is enabled
+e.g. [Xero sync] Syncing EUR invoices fails with XR-403 when multi-currency is enabled
 
 **Summary**
 One or two sentences: the defect and its impact.
@@ -66,7 +66,7 @@ One or two sentences: the defect and its impact.
 
 | Weak | Strong |
 |---|---|
-| Sync broken for Acme!!! | [Xero sync] EUR invoices fail with SF-403 when multi-currency enabled |
+| Sync broken for Acme!!! | [Xero sync] EUR invoices fail with XR-403 when multi-currency enabled |
 | Export not working | [Export] CSV export times out for date ranges > 90 days (504 after 60 s) |
 
 ## Severity guidance (bug, not ticket)

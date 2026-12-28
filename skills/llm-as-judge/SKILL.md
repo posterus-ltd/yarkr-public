@@ -46,7 +46,7 @@ VERDICT: PASS or VERDICT: FAIL
 ```
 
 - Parse with structured output or a strict regex; count unparseable outputs as errors, not passes.
-- Use temperature 0 and pin the judge model version. A judge model upgrade is a new judge that must be recalibrated.
+- Use temperature 0 where the model supports it, and pin the judge model version. A judge model upgrade is a new judge that must be recalibrated.
 
 ## 4. Control known biases
 

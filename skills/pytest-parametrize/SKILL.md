@@ -55,7 +55,7 @@ Run one case: `pytest "tests/test_money.py::test_format_money[negative]"`.
 Separate success and failure tables; don't put `expected_exception` columns into a success test with `if` branches.
 
 ```python
-@pytest.mark.parametrize("raw", ["", "abc", "1.5", None], ids=repr)
+@pytest.mark.parametrize("raw", ["", "abc", "1.5"], ids=repr)
 def test_parse_int_rejects(raw):
     with pytest.raises(ValueError, match="invalid integer"):
         parse_int(raw)

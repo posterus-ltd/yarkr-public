@@ -71,13 +71,14 @@ Use key IDs so verifiers accept several keys:
 4. Keep the old key in the verification set until every token signed with it has expired (max token lifetime).
 5. Remove the old key.
 
-Session secrets: frameworks often accept a list (e.g. Express `secret: [new, old]`, Rails `secret_key_base` rotation
-via `config.secret_key_base` + rotator). Put the new one first.
+Session secrets: frameworks often accept a list (e.g. Express `secret: [new, old]`, Rails: set the new `secret_key_base` and
+add the old one via `config.action_dispatch.cookies_rotations` (`cookies.rotate :encrypted, ...`)). Put the new one first.
 
 ## 5. TLS certificates
 
 - Automate with ACME (cert-manager, Caddy, certbot) and renew at roughly two thirds of lifetime. Public certificate
-  maximum lifetimes are shrinking in stages under CA/Browser Forum rules, so manual renewal does not scale.
+  maximum lifetimes are shrinking in stages under CA/Browser Forum ballot SC-081 (200 days from 15 March 2026,
+  100 days from March 2027, 47 days from March 2029), so manual renewal does not scale.
 - For manual or private-CA certs: issue new cert (new key pair), deploy alongside old, switch, confirm with
   `openssl s_client -connect host:443 -servername host </dev/null | openssl x509 -noout -dates -serial`, then revoke
   old if the key may be compromised.

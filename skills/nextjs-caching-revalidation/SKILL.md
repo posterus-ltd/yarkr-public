@@ -41,7 +41,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 
 export async function getProducts(category: string) {
   'use cache';
-  cacheLife('hours');              // preset: seconds | minutes | hours | days | weeks | max, or a custom profile
+  cacheLife('hours');              // preset: default | seconds | minutes | hours | days | weeks | max, or a custom profile
   cacheTag('products', `products:${category}`);
   return db.product.findMany({ where: { category } });
 }
@@ -76,7 +76,7 @@ export async function getProducts(category: string) {
 | --- | --- |
 | User just wrote data and must see it immediately (Server Action) | Next 16: `updateTag('tag')`; Next 15: `revalidateTag('tag')` |
 | Background refresh is fine, serve stale meanwhile | `revalidateTag('tag', 'max')` (Next 16 form) |
-| Webhook from a CMS or payment provider | `revalidateTag` in a Route Handler after verifying the signature |
+| Webhook from a CMS or payment provider | In a Route Handler after verifying the signature: `revalidateTag('tag', 'max')`, or `revalidateTag('tag', { expire: 0 })` for immediate expiry (Next 15: `revalidateTag('tag')`) |
 | One known page, no tags in place | `revalidatePath('/blog/my-post')` |
 | Every page of a dynamic route | `revalidatePath('/blog/[slug]', 'page')` |
 | Whole app (rare, e.g. global nav change) | `revalidatePath('/', 'layout')` |

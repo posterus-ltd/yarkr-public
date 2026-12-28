@@ -88,7 +88,7 @@ mounted volumes (`fsGroup`), missing env var.
 
 ```bash
 kubectl rollout history deploy/<name> -n <ns>
-kubectl get rs -n <ns> -l app=<label> -o custom-columns=NAME:.metadata.name,IMAGE:.spec.template.spec.containers[*].image,READY:.status.readyReplicas
+kubectl get rs -n <ns> -l app=<label> -o 'custom-columns=NAME:.metadata.name,IMAGE:.spec.template.spec.containers[*].image,READY:.status.readyReplicas'
 ```
 
 If the old ReplicaSet is healthy and the new one crashes, `kubectl rollout undo deploy/<name> -n <ns>` mitigates

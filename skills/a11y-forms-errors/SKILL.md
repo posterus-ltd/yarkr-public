@@ -36,7 +36,7 @@ description: 'Build accessible forms: visible labels, hints, required state, aut
 - Validate **on submit** first; then re-validate an invalid field on input/blur so the error clears as it's fixed.
   Don't show errors on blur of an untouched field or while the user is still typing.
 - Keep server-side validation as the source of truth; client validation is a convenience.
-- If you use custom messages, add `noValidate` on the form to suppress inconsistent browser bubbles, and implement all
+- If you use custom messages, add `novalidate` (`noValidate` in JSX) on the form to suppress inconsistent browser bubbles, and implement all
   checks yourself.
 - Don't disable the submit button until the form is valid. Users can't discover what's missing. Let them submit and
   show errors.
@@ -50,7 +50,7 @@ description: 'Build accessible forms: visible labels, hints, required state, aut
 ## 5. Error summary on submit
 
 ```html
-<div role="alert" tabindex="-1" id="error-summary" aria-labelledby="error-summary-title">
+<div tabindex="-1" id="error-summary" aria-labelledby="error-summary-title">
   <h2 id="error-summary-title">There is a problem</h2>
   <ul>
     <li><a href="#email">Enter an email address like name@example.com</a></li>

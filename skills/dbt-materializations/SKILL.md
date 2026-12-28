@@ -117,7 +117,8 @@ When a model is slow or expensive:
 
 - Switching a model from `view` to `table` (or back) needs the old relation dropped; dbt handles it, but grants and
   external dependencies on the old object type can break.
-- `transient` Snowflake tables have no Fail-safe; fine for marts that can be rebuilt, not for snapshots.
+- dbt-snowflake creates tables as `transient` by default (no Fail-safe); fine for marts that can be rebuilt. Set
+  `transient=false` for anything that can't be rebuilt, such as snapshots.
 - Changing `partition_by` (and on some adapters `cluster_by`) on an existing incremental model usually needs a
   `--full-refresh` to take effect.
 - Ephemeral models referenced in many places can produce huge compiled SQL.
