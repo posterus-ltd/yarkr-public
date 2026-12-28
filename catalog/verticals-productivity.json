@@ -1891,6 +1891,11 @@
       "purpose": "Take a game from playable prototype to polished vertical slice in any engine: a brief, six ordered passes with exit checks, symptom-to-technique tables for graphics, feel, AI, audio and performance, a repair loop and a playtest checklist."
     },
     {
+      "name": "dda-4-games",
+      "kind": "skill",
+      "purpose": "Build and audit dynamic difficulty adjustment for games: telemetry, struggle and churn signals, a rules baseline, small on-device tree models, bounded levers per genre, free rescue interventions, A/B holdouts, and a separation rule that keeps difficulty independent of ads and purchases."
+    },
+    {
       "name": "game-design-document",
       "kind": "skill",
       "purpose": "Write game design documents and one-pagers: pillars, core loop, mechanics, progression and scope."

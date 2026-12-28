@@ -1910,6 +1910,10 @@
         {
           "package": "playtest-analysis",
           "required": false
+        },
+        {
+          "package": "dda-4-games",
+          "required": false
         }
       ]
     },
