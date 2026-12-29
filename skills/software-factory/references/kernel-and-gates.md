@@ -40,11 +40,42 @@ from the public schemas. Business decisions stay handwritten and visible; only p
 
 `factory new module|use-case|event|screen` reads `domain/storm` and writes files that pass every gate untouched.
 
+- It derives the full path of every file from the storm entry and `factory/paths.ts`. No agent picks a file name
+  or a location by hand.
 - If generated output needs hand edits to pass, the generator is broken: fix the generator.
 - A generator writes only files it owns and fails on an unexpected conflict. It never overwrites hand-written code.
 - It rejects a module that depends on something its storm entry does not declare.
 - `factory generate --check` regenerates in isolation and fails on a missing, changed or unexpected generated file.
 - Generated files are excluded from gates by path, never by a header comment.
+
+### The role vocabulary
+
+Generators and the Structure gate read one list. A role exists once a kernel concept or a generator produces it.
+
+```ts
+export const paths = definePaths({
+  roles: {
+    aggregate: 'domain',
+    value: 'domain',
+    policy: 'domain',
+    event: 'domain',
+    'use-case': 'application',
+    query: 'application',
+    process: 'application',
+    'read-model': 'application',
+    port: 'application',
+    adapter: 'adapters',
+    screen: 'ui',
+    component: 'ui',
+    steps: 'features',
+  },
+  adapterQualifiers: ['in-memory', 'postgres', 'http'],
+  banned: ['utils', 'helpers', 'common', 'shared', 'misc', 'lib'],
+});
+```
+
+An adapter is named after its port, prefixed by one qualifier: `postgres-orders.adapter.ts`. A test sits beside its
+subject as `<intent>.<role>.test.ts`. A feature file is `<intent>.feature`.
 
 ## The gates
 
@@ -60,7 +91,7 @@ runs everything.
 | Suppressions | Any inline lint or type opt-out, skipped or pending test, ignored advisory or automatic test rerun exists |
 | Readability | A function is too long, too nested, too complex or takes too many parameters; a name breaks the naming scheme |
 | Boundaries | Domain imports outward, anything imports past a `contract.ts`, a cycle exists, an app reaches into a module |
-| Structure | A module misses `module.ts`, `contract.ts` or a feature file, or a file sits outside the layout |
+| Structure | A module misses `module.ts`, `contract.ts` or a feature file; a file sits outside the layout; a file name is not `<intent>.<role>`; the role is not in `factory/paths.ts` or belongs to another layer; the intent uses a term `glossary.ts` lacks or differs from the command, query or event the file defines; a catch-all name appears (`utils`, `helpers`, `common`, `shared`, `misc`, `lib`) |
 | Spec coverage | A command or query has no `Example`; a step has no binding |
 | Gherkin | A feature file breaks the conventions in [specs.md](specs.md) |
 | Glossary | A contract name or feature file uses a domain term `glossary.ts` does not hold |
@@ -84,8 +115,9 @@ summary line. Full logs go to files an agent opens only on purpose.
 
 A gate nobody has seen fail is a hope. For every gate, keep a tiny fixture under `factory/fixtures` that breaks
 exactly that rule, and assert the expected diagnostic. Minimum set: a private import, a domain file importing
-React, a comment, stale generated code, an example with no binding, a skipped test. The fixtures run in the full
-suite; a fixture that stops failing is itself a failure.
+React, a comment, stale generated code, an example with no binding, a skipped test, and one per path rule: a name
+with no role, an unknown role, a role in the wrong layer, an intent outside the glossary, a `utils.ts`. The
+fixtures run in the full suite; a fixture that stops failing is itself a failure.
 
 ### The comment rule
 
@@ -118,3 +150,6 @@ LICENSE file. Apply the same ban to `#` lines in feature files and workflow YAML
 Removing comments without the readability gate produces code that is merely silent. The two gates ship together
 or not at all. Readability has a second, softer measure that never blocks a merge: a station asked to locate and
 explain a rule from the source alone. When it cannot, the names are wrong, and that goes to `evolve`.
+
+Paths have the same soft measure, run by `factory doctor` and `audit` only: the path-only test. A station sees one
+path and says what the file holds. A wrong guess means rename or move. It is a judgement, so it never gates.

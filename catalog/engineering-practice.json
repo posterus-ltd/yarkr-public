@@ -2256,6 +2256,11 @@
       "name": "software-factory",
       "kind": "skill",
       "purpose": "Build a software factory: a TypeScript monorepo where an issue goes in and a verified release comes out, with a module kernel and generators, Gherkin specs, deterministic gates, a reviewed seed codebase, agent loops on GitHub Actions, root-cause-only repair, production feedback, a 42% context budget and per-task model routing."
+    },
+    {
+      "name": "seedware",
+      "kind": "skill",
+      "purpose": "Build seedware, software that grows itself: start with intent (event storm, Gherkin), encode the DNA (module kernel, generators, semantic paths, deterministic gates, a reviewed seed), give it an environment (agent loops on GitHub Actions, context budget, model routing, monitoring) and let it evolve (root-cause repair, production feedback as work and new gates)."
     }
   ]
 }

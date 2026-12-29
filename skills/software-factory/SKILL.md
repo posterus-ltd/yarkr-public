@@ -31,8 +31,9 @@ These hold in every mode. When a request conflicts with one, say so and offer th
 
 1. **Deterministic before intelligent.** If a program can decide a check, an agent never decides it. Agents write
    code and specs; programs judge them.
-2. **The paved road is the only road.** Structure comes from generators and the kernel. Hand-rolled structure fails
-   lint, so the easy way and the right way are the same way.
+2. **The paved road is the only road.** Structure comes from generators and the kernel, down to the file name: a
+   path says what a file holds and why before it is opened. Hand-rolled structure fails lint, so the easy way and
+   the right way are the same way.
 3. **The seed sets the standard.** Agents write code that looks like the code around them. The first 30,000 lines
    or so are copied into everything after, so they are built to the final standard and reviewed by a person.
 4. **The source code is the spec.** Feature files and readable code say what the system does. arc42 and ADRs say
@@ -104,10 +105,15 @@ modules/<context>/<module>/
   contract.ts           the only file other code may import
   module.ts             the defineModule call
   domain/               pure rules, imports nothing outside itself and kernel types
+    order.aggregate.ts  order-placed.event.ts
   application/          use cases, imports domain and ports
+    place-order.use-case.ts  orders.port.ts
   adapters/             implementations of ports
+    postgres-orders.adapter.ts
   ui/                   React components of this module
+    place-order.screen.tsx
   features/             feature files and their step bindings
+    order-placement.feature  order-placement.steps.ts
 domain/
   storm/                the event storm as typed data, one file per context
   glossary.ts           the ubiquitous language
@@ -117,6 +123,7 @@ factory/
   rules/                ESLint plugin, dependency rules, Gherkin rules, structure check
   cli/                  the factory command: check, new, context, where, route, loop, flow, doctor
   exemplars.ts          the pattern catalogue: pattern name to contract, implementation and feature paths
+  paths.ts              the role vocabulary: role to layer, adapter qualifiers, banned names
   loops.ts              every scheduled and triggered loop, as typed data
   monitor/              monitoring port, its adapter, the mapping from signal to loop
   fixtures/             tiny repos that must each fail exactly one rule, plus replay tasks
@@ -126,6 +133,14 @@ factory.config.ts       labels, retry budget, concurrency, readability and conte
 factory.models.json     model profiles and the route of each task
 docs/arc42/  docs/adr/  the twelve sections and NNNN-title.md decisions
 ```
+
+Every path is semantic. It reads context, module, layer, intent, role:
+`modules/sales/ordering/application/place-order.use-case.ts`. A file is named `<intent>.<role>.ts`. The intent is
+kebab-case, built from glossary terms, and names the command, query or event the file defines: `placeOrder` lives in
+`place-order.use-case.ts`. The role comes from the closed list in `factory/paths.ts`, which fixes the layer of each
+role. `contract.ts` and `module.ts` are fixed entry points whose name is their role. `factory new` writes the full
+path, so nobody chooses a name or a location. The structure follows the domain, never the org chart or the
+framework: those change, the domain stays.
 
 ## What to read for each part
 
@@ -186,7 +201,8 @@ complete. Steps 2 to 5 need no agent in CI and already pay off for human develop
 2. Take the next pattern. Write its feature file, generate the structure, implement it with full care.
 3. If anything was awkward, fix the kernel or the generator and redo the exemplar.
 4. Bring earlier exemplars up to any better shape this one revealed.
-5. Present the exemplar to a person: the pattern it sets, the alternatives rejected, what agents will copy from it.
+5. Present the exemplar to a person: the pattern it sets, the paths it names, the alternatives rejected, what agents
+   will copy from it.
    Apply the review and register the paths.
 6. Repeat until the catalogue is full. Then run the transfer test and the completion check from
    [references/seed.md](references/seed.md) and report both. Only a pass switches the unattended loops on.
@@ -210,7 +226,8 @@ Read, run what can be run, change nothing. Report one row per invariant:
 
 Status is `enforced`, `partly` or `absent`. Evidence is a file path or command output, never an impression. Judge
 the seed separately: list every suppression, exemption, second way of doing one thing and inconsistent pattern,
-because those are what agents will multiply. End with the three changes that would raise throughput most, starting
+because those are what agents will multiply. Under invariant 2, list every path that breaks `<intent>.<role>` or
+fails the path-only test, with the path as evidence. End with the three changes that would raise throughput most, starting
 at the current bottleneck.
 
 ### evolve

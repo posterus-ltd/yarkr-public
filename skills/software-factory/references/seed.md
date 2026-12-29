@@ -21,7 +21,7 @@ artefact the factory will ever hold, and as the one place where human attention 
   export const exemplars = defineExemplars({
     submitCommand: {
       contract: 'modules/leads/forms/contract.ts',
-      implementation: 'modules/leads/forms/application/submit-form.ts',
+      implementation: 'modules/leads/forms/application/submit-form.use-case.ts',
       behaviour: 'modules/leads/forms/features/form-submission.feature',
     },
   });
@@ -34,7 +34,8 @@ artefact the factory will ever hold, and as the one place where human attention 
   tightened later. Gates run at final strictness from the first commit. An exemption in the seed is copied a
   thousand times. Deliberately bad examples live only in `factory/fixtures`, out of agents' reach.
 - **A person reviews every exemplar.** Present each with the pattern it sets, the alternatives rejected and what
-  agents will copy from it. After the seed, routine review stops.
+  agents will copy from it. The reviewer checks the path as well as the code: exemplar paths are the naming
+  standard every later file copies. After the seed, routine review stops.
 - **Write slowly.** One exemplar per pull request. If an exemplar feels awkward to write, the kernel or a generator
   is wrong: fix that first, then rewrite the exemplar.
 - **Refactor the seed before growing it.** When a later exemplar reveals a better shape, bring the earlier ones up
