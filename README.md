@@ -5,7 +5,7 @@
 <!-- yarkr:badges:end -->
 
 Public skills, agents and MCP toolsets for [Yarkr](https://yarkr.com), plus the plan for ~1000 public arks built
-from them. Everything here publishes as `posterus-ltd/<name>`; merging to `main` is publishing.
+from them. Everything here publishes as `posterus-ltd/<name>`; merging to `arks-library` is publishing.
 
 | Path | What |
 | --- | --- |
