@@ -2176,6 +2176,38 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "personal-finance-investing",
+      "type": "skill",
+      "topic": "personal finance and investing",
+      "description": "For individuals and households managing their own money: skills for a controller-style finance check-up, retirement investing, ETF portfolios, high-risk positions, fundamental company analysis and quantitative strategy testing. Every skill gives general information only and states that it is not financial advice.",
+      "items": [
+        {
+          "package": "personal-finance-controller",
+          "required": true
+        },
+        {
+          "package": "etf-portfolio-investing",
+          "required": true
+        },
+        {
+          "package": "retirement-fund-investing",
+          "required": true
+        },
+        {
+          "package": "financial-analyst",
+          "required": false
+        },
+        {
+          "package": "quant-analyst",
+          "required": false
+        },
+        {
+          "package": "high-risk-high-return-investing",
+          "required": false
+        }
+      ]
     }
   ]
 }

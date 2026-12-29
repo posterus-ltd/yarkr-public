@@ -2184,6 +2184,36 @@
         "plain-language-government",
         "health-literacy-readability"
       ]
+    },
+    {
+      "name": "personal-finance-controller",
+      "kind": "skill",
+      "purpose": "Review a household's income, spending, debts, cash, investments and fees like a financial controller: flag issues by severity and rank optimisation possibilities by yearly impact. General information, not financial advice."
+    },
+    {
+      "name": "retirement-fund-investing",
+      "kind": "skill",
+      "purpose": "Plan retirement investing with established approaches: savings targets, glide paths and target-date funds, low-cost index funds, rebalancing and withdrawal rules (4% rule, guardrails, buckets). General information, not financial advice."
+    },
+    {
+      "name": "high-risk-high-return-investing",
+      "kind": "skill",
+      "purpose": "Structure speculative investing with a loss budget, core-satellite or barbell allocation, position sizing by maximum loss and fractional Kelly, and written entry and exit rules. General information, not financial advice."
+    },
+    {
+      "name": "etf-portfolio-investing",
+      "kind": "skill",
+      "purpose": "Build and maintain a passive ETF portfolio from established model portfolios and compare ETFs on index, cost, tracking difference, replication, domicile and size. General information, not financial advice."
+    },
+    {
+      "name": "financial-analyst",
+      "kind": "skill",
+      "purpose": "Analyse a listed company from its filings: business quality, statement and ratio analysis, earnings quality flags, valuation by multiples and DCF, and bull, base and bear cases. General information, not financial advice."
+    },
+    {
+      "name": "quant-analyst",
+      "kind": "skill",
+      "purpose": "Research and backtest rule-based strategies (value, momentum, quality, trend, risk parity) with clean data, costs, out-of-sample validation and risk metrics, and judge overfitting. General information, not financial advice."
     }
   ]
 }
