@@ -697,6 +697,11 @@
       "purpose": "Adapt content to each platform's formats, lengths, aspect ratios and norms."
     },
     {
+      "name": "viral-feed-mechanics",
+      "kind": "skill",
+      "purpose": "Plan, audit and diagnose social posts against how recommendation feeds rank: first-hour gate, signal hierarchy, negative penalties, cluster bridging, dwell, saves, debate loops, dark-social shares and format fatigue."
+    },
+    {
       "name": "linkedin-post-writing",
       "kind": "skill",
       "purpose": "Write LinkedIn posts with a strong first line, readable formatting and a discussion prompt."

@@ -842,6 +842,10 @@
         {
           "package": "social-media-reporting",
           "required": false
+        },
+        {
+          "package": "viral-feed-mechanics",
+          "required": false
         }
       ]
     },
