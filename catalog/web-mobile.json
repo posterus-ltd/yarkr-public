@@ -2692,6 +2692,11 @@
       "name": "awesome-visuals",
       "kind": "skill",
       "purpose": "Make pages, slides, posters and graphics look professionally designed and timeless: one named direction, a grid with a single focal point, two typefaces on a fixed scale, tinted neutrals with one contrast-checked accent, one spacing scale, and screenshot checks including a blurred squint copy."
+    },
+    {
+      "name": "frontend-migration-guide",
+      "kind": "skill",
+      "purpose": "Run a major frontend refactor or migration against a locked baseline: capture every route and user flow once (accessibility tree, normalised DOM, URL, focus, tab order, network calls, console errors, storage), hash-lock it, then check the refactored app after every slice and triage each difference as regression, equivalent or approved change."
     }
   ]
 }

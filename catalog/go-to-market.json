@@ -302,6 +302,11 @@
       "purpose": "Write error messages that say what happened, why and how to fix it, without blame or jargon."
     },
     {
+      "name": "product-clarity-review",
+      "kind": "skill",
+      "purpose": "Review a screen, flow, feature or PRD so a first-time, non-technical user gets it without training: cold read, editor-in-chief pass (keep, clarify, demote, default, cut), clarity over bare minimalism, staged empty states, smart defaults, onboarding by doing and a small surface area."
+    },
+    {
       "name": "empty-state-copy",
       "kind": "skill",
       "purpose": "Write empty, zero-data and first-run states that explain value and give one clear next action."

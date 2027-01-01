@@ -434,6 +434,10 @@
         {
           "package": "empty-state-copy",
           "required": false
+        },
+        {
+          "package": "product-clarity-review",
+          "required": false
         }
       ]
     },
